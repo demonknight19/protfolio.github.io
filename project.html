@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Digital Designer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #f8f7f4;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Header - Fixed at top */
+        header {
+            position: sticky;
+            top: 0;
+            background: #f8f7f4;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 24px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        nav a:last-child {
+            color: #667eea;
+        }
+
+        /* Page Title Section */
+        .page-header {
+            padding: 60px 60px 40px;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 48px;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .page-subtitle {
+            font-size: 20px;
+            color: #718096;
+            font-style: italic;
+        }
+
+        /* Projects Grid Section */
+        .projects-section {
+            padding: 40px 60px 80px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        /* Project Card */
+        .project-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.25);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .project-content {
+            padding: 30px;
+        }
+
+        .project-title {
+            font-size: 24px;
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .project-description {
+            color: #718096;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: #5568d3;
+            transform: translateX(5px);
+        }
+
+        .project-link::after {
+            content: ' →';
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            header {
+                padding: 20px 40px;
+            }
+
+            .page-header {
+                padding: 40px 40px 30px;
+            }
+
+            .page-title {
+                font-size: 38px;
+            }
+
+            .projects-section {
+                padding: 30px 40px 60px;
+            }
+
+            .projects-grid {
+                gap: 30px;
+            }
+
+            nav {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .page-header {
+                padding: 30px 20px 20px;
+            }
+
+            .page-title {
+                font-size: 32px;
+            }
+
+            .page-subtitle {
+                font-size: 18px;
+            }
+
+            .projects-section {
+                padding: 20px 20px 40px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .project-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">H</div>
+                <span>Student</span>
+            </div>
+            <nav>
+                <a href="index.html">home</a>
+                <a href="about.html">about</a>
+                <a href="project.html">project</a>
+            </nav>
+        </header>
+
+        <div class="page-header">
+            <h1 class="page-title">The Lab of Creations</h1>
+            <p class="page-subtitle">Explore my latest design projects and creative works</p>
+        </div>
+
+        <section class="projects-section">
+            <div class="projects-grid">
+
+                
+
+                <!-- Project Card 1 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <span>📱</span>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Mobile App Interface</h3>
+                        <p class="project-description">
+                            User-centered design for a fitness tracking application with intuitive navigation and clean aesthetics.
+                        </p>
+                        <a href="#" class="project-link">View Project</a>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <span>🌐</span>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">E-Commerce Website</h3>
+                        <p class="project-description">
+                            Full website redesign focused on improving conversion rates and enhancing the shopping experience.
+                        </p>
+                        <a href="#" class="project-link">View Project</a>
+                    </div>
+                </div>
+
+
+                <!-- Project Card 3 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <span>💼</span>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Dashboard UI Design</h3>
+                        <p class="project-description">
+                            Enterprise dashboard interface with data visualization and comprehensive analytics features.
+                        </p>
+                        <a href="#" class="project-link">View Project</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
